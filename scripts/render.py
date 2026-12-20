@@ -33,15 +33,15 @@ def telemetry(repos=None,weeks=None,summary=None):
     if repos is None:
         p += [text(22,83,'AWAITING FIRST DATA SYNC',22),text(22,112,'Repository metrics and contribution signal populate after GitHub Actions runs.',13,'#bbb')]
         svg('telemetry.svg',960,155,p); return
-    total=summary['repositoryCount']; stars=sum(r['stargazerCount'] for r in repos); contrib=summary['contributionCalendar']['totalContributions']
-    for i,(label,val) in enumerate([('PUBLIC REPOS',total),('STARS / SCANNED REPOS',stars),('CONTRIBUTIONS / 1Y',contrib)]):
-        x=22+i*312; p.extend([text(x,65,label,11,'#bbb'),text(x,104,val,34),line(x,116,x+288,116)])
+    total=summary['repositoryCount']; contrib=summary['contributionCalendar']['totalContributions']
+    for i,(label,val) in enumerate([('PUBLIC REPOS',total),('CONTRIBUTIONS / 1Y',contrib)]):
+        x=22+i*468; p.extend([text(x,65,label,11,'#bbb'),text(x,104,val,34),line(x,116,x+448,116)])
     p += [text(22,143,'CONTRIBUTION SIGNAL / 52 WEEKS',11,'#bbb')]
     sums=[sum(d['contributionCount'] for d in w['contributionDays']) for w in weeks]; peak=max(sums+[1]); step=916/max(1,len(sums)-1)
     coords=[(22+i*step,252-90*v/peak) for i,v in enumerate(sums)]
     for y in [162,192,222,252]: p += [line(22,y,938,y,'#333')]
     if coords: p += [f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in coords)}" stroke="#fff" stroke-width="1.8" fill="none"/>']
-    p += [text(22,285,'PUBLIC DATA // SCANNED: '+str(len(repos))+' REPOS // '+datetime.date.today().isoformat(),10,'#aaa')]
+    p += [text(22,285,'PUBLIC DATA // '+datetime.date.today().isoformat(),10,'#aaa')]
     svg('telemetry.svg',960,304,p)
 
 def matrix(weeks=None):
