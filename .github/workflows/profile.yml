@@ -1,6 +1,9 @@
 name: Refresh profile telemetry
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['README.md', 'scripts/**', '.github/workflows/**']
   schedule:
     - cron: '17 6 * * *'
 permissions:
