@@ -1,23 +1,5 @@
-# Hi there 👋 I'm Arjun!
-
-✨ Welcome to my GitHub profile! ✨
-
-### About Me:
-- I hold a **Master's degree in Computer Science** and a **Bachelor's degree in Information Technology**.
-- Currently based in **California, USA**.
-- I'm working as a **Data Scientist Associate** at **Venusgeo Solutions**.
-- I’m passionate about **building intelligent systems** combining **AI and data science** to solve real-world problems.
-
-### My Journey in Tech:
-From my academic research in **Generative AI** to my professional work on AI-powered applications, I've been driven by a passion for innovation and problem-solving. My work includes:
-- 🔍 Developing AI-based solutions like OCR systems, RAG chatbots, and NLP-powered recommendation engines.
-- ⚙️ Designing and optimizing backend systems for scalable, cloud-based deployment.
-- 📊 Transforming data into actionable insights to drive business impact.
-
-### Let's Connect!
-Feel free to reach out and connect with me on [LinkedIn](https://www.linkedin.com/in/arjun-selvam/)!  
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Arjun%20Selvam-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/arjun-selvam/)
-
----
-
-
+<div align="center">
+<img src="assets/hero.svg" width="100%" alt="Arjun Selvam — Backend Engineer and AI Engineer" /><br/>
+<a href="https://arjunpage.vercel.app/"><img src="assets/btn-portfolio.svg" width="49.58%" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/arjun-selvam/"><img src="assets/btn-linkedin.svg" width="6.25%" alt="LinkedIn" /></a><a href="https://medium.com/@arjunitdeveloper"><img src="assets/btn-medium.svg" width="6.04%" alt="Medium" /></a><a href="https://www.youtube.com/@ArjunSelvamArcotSundaravadivel"><img src="assets/btn-youtube.svg" width="6.04%" alt="YouTube" /></a><a href="mailto:arjunitdeveloper@gmail.com"><img src="assets/btn-mail.svg" width="32.08%" alt="Email" /></a><br/>
+<img src="assets/tagline.svg" width="100%" alt="Backend engineering, AI systems, multi-agent architecture. Former Founder and AI Engineer at Unsaid AI, former AI Engineering at Carnival, MS CS and MBA student at CSU Chico." />
+</div>
