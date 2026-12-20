@@ -78,6 +78,17 @@ def sync():
     if data.get('errors'): raise RuntimeError(data['errors'])
     u=data['data']['user']; repos=u['repositories']['nodes']; weeks=u['contributionsCollection']['contributionCalendar']['weeks']; summary={'repositoryCount':u['repositories']['totalCount'],'contributionCalendar':u['contributionsCollection']['contributionCalendar']}
     telemetry(repos,weeks,summary); matrix(weeks)
+    publish_fresh(['telemetry','matrix'])
+
+def publish_fresh(names):
+    # New file name each run, so GitHub's image cache never shows an old copy
+    stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M')
+    readme=ROOT/'README.md'; body=readme.read_text()
+    for n in names:
+        for old in ASSETS.glob(n+'-*.svg'): old.unlink()
+        (ASSETS/(n+'.svg')).rename(ASSETS/f'{n}-{stamp}.svg')
+        body=re.sub(r'assets/v3/'+n+r'(-\d+)?\.svg','assets/v3/'+n+'-'+stamp+'.svg',body)
+    readme.write_text(body)
 
 if __name__=='__main__':
     impact()
