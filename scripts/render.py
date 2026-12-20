@@ -31,23 +31,15 @@ def card(i,r):
 def telemetry(repos=None,weeks=None,summary=None):
     p=title('02 // ENGINEERING TELEMETRY',960)
     if repos is None:
-        p += [text(22,83,'AWAITING FIRST DATA SYNC',22),text(22,112,'Repository metrics and language distribution populate after GitHub Actions runs.',13,'#bbb')]
+        p += [text(22,83,'AWAITING FIRST DATA SYNC',22),text(22,112,'Repository metrics and contribution signal populate after GitHub Actions runs.',13,'#bbb')]
         svg('telemetry.svg',960,155,p); return
     total=summary['repositoryCount']; stars=sum(r['stargazerCount'] for r in repos); contrib=summary['contributionCalendar']['totalContributions']
     for i,(label,val) in enumerate([('PUBLIC REPOS',total),('STARS / SCANNED REPOS',stars),('CONTRIBUTIONS / 1Y',contrib)]):
         x=22+i*312; p.extend([text(x,65,label,11,'#bbb'),text(x,104,val,34),line(x,116,x+288,116)])
-    counts={}
-    for r in repos:
-        for edge in r.get('languages',{}).get('edges',[]):
-            n=edge['node']['name']; counts[n]=counts.get(n,0)+edge['size']
-    ranked=sorted(counts.items(),key=lambda a:-a[1])[:5]; denom=sum(counts.values()) or 1
-    p += [text(22,143,'LANGUAGE DISTRIBUTION / SCANNED REPOS',11,'#bbb'),text(504,143,'CONTRIBUTION SIGNAL / 52 WEEKS',11,'#bbb')]
-    for i,(n,c) in enumerate(ranked):
-        y=166+i*20; p += [text(22,y,n[:15],11),rect(155,y-10,265,8,'#292929'),rect(155,y-10,max(1,265*c/denom),8,'#fff'),text(474,y,f'{100*c/denom:.0f}%',10,'#bbb','text-anchor="end"')]
-    if not ranked: p += [text(22,176,'NO LANGUAGE DATA',11,'#bbb')]
-    sums=[sum(d['contributionCount'] for d in w['contributionDays']) for w in weeks]; peak=max(sums+[1]); step=430/max(1,len(sums)-1)
-    coords=[(504+i*step,252-90*v/peak) for i,v in enumerate(sums)]
-    for y in [162,192,222,252]: p += [line(504,y,934,y,'#333')]
+    p += [text(22,143,'CONTRIBUTION SIGNAL / 52 WEEKS',11,'#bbb')]
+    sums=[sum(d['contributionCount'] for d in w['contributionDays']) for w in weeks]; peak=max(sums+[1]); step=916/max(1,len(sums)-1)
+    coords=[(22+i*step,252-90*v/peak) for i,v in enumerate(sums)]
+    for y in [162,192,222,252]: p += [line(22,y,938,y,'#333')]
     if coords: p += [f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in coords)}" stroke="#fff" stroke-width="1.8" fill="none"/>']
     p += [text(22,285,'PUBLIC DATA // SCANNED: '+str(len(repos))+' REPOS // '+datetime.date.today().isoformat(),10,'#aaa')]
     svg('telemetry.svg',960,304,p)
